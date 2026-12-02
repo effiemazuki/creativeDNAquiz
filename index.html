@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>What's Your Creative DNA?</title>
+<meta name="description" content="Discover your creative personality and unlock your potential.">
+<meta name="theme-color" content="#0d0a1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What's Your Creative DNA?">
+<meta property="og:description" content="Discover your creative personality and unlock your potential. A 3-minute quiz.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   THEME — edit colours and fonts here
+   ========================================================= */
+:root {
+  --bg: #0d0a1f;
+  --bg-2: #171233;
+  --card: rgba(255,255,255,0.06);
+  --card-border: rgba(255,255,255,0.12);
+  --text: #ffffff;
+  --muted: rgba(255,255,255,0.68);
+  --pink: #ff4fa3;
+  --orange: #ff9a3c;
+  --yellow: #ffd23f;
+  --cyan: #3de0ff;
+  --purple: #8b5cff;
+  --green: #3dffa8;
+  --grad-main: linear-gradient(120deg, #ff4fa3 0%, #8b5cff 45%, #3de0ff 100%);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --font-display: 'Syne', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --accent: #ff4fa3;           /* changes per result */
+  --accent-2: #8b5cff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; border: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* ---------- Animated background blobs ---------- */
+.bg-blobs { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55;
+  animation: float 18s ease-in-out infinite alternate;
+}
+.blob.b1 { width: 480px; height: 480px; background: var(--pink); top: -120px; left: -120px; }
+.blob.b2 { width: 420px; height: 420px; background: var(--purple); bottom: -140px; right: -100px; animation-delay: -6s; }
+.blob.b3 { width: 320px; height: 320px; background: var(--cyan); top: 40%; left: 60%; opacity: 0.35; animation-delay: -12s; }
+@keyframes float {
+  0% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(60px,40px) scale(1.12); }
+  100% { transform: translate(-40px,80px) scale(0.95); }
+}
+.grain {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.06;
+  background-image: radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* ---------- Layout ---------- */
+.app {
+  position: relative; z-index: 2;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+}
+.screen { width: 100%; max-width: 720px; display: none; }
+.screen.active { display: block; animation: screenIn .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(24px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  padding: clamp(24px, 5vw, 48px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px 28px; border-radius: 999px;
+  font-weight: 700; font-size: 1rem; letter-spacing: .01em;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease, background .2s ease;
+  min-height: 52px;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary {
+  background: var(--grad-main); color: #fff;
+  box-shadow: 0 10px 30px rgba(255,79,163,0.35);
+  background-size: 200% 100%; animation: shimmer 6s linear infinite;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(139,92,255,0.45); }
+@keyframes shimmer { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.btn-ghost {
+  background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--card-border);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.14); }
+.btn[disabled], .btn.is-disabled { opacity: .35; cursor: not-allowed; transform: none !important; box-shadow: none; animation: none; }
+.btn-lg { padding: 20px 36px; font-size: 1.1rem; }
+
+/* =========================================================
+   WELCOME
+   ========================================================= */
+.welcome { text-align: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 999px;
+  background: rgba(255,255,255,0.08); border: 1px solid var(--card-border);
+  font-size: .85rem; font-weight: 600; color: var(--muted);
+}
+.dna-icon { display: flex; justify-content: center; gap: 10px; margin: 28px 0 18px; font-size: 2.2rem; }
+.dna-icon span { display: inline-block; animation: bob 2.4s ease-in-out infinite; }
+.dna-icon span:nth-child(2) { animation-delay: .2s; }
+.dna-icon span:nth-child(3) { animation-delay: .4s; }
+.dna-icon span:nth-child(4) { animation-delay: .6s; }
+.dna-icon span:nth-child(5) { animation-delay: .8s; }
+@keyframes bob { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-10px) rotate(-6deg)} }
+
+.title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2.5rem, 9vw, 4.6rem); line-height: 1.0; letter-spacing: -0.02em;
+}
+.title .grad {
+  background: var(--grad-main); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.subtitle { margin: 18px auto 0; max-width: 480px; font-size: clamp(1rem, 2.6vw, 1.2rem); color: var(--muted); }
+.meta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 32px; }
+.meta-pill {
+  padding: 10px 16px; border-radius: 14px; background: rgba(0,0,0,0.25);
+  border: 1px solid var(--card-border); font-size: .9rem; font-weight: 600;
+}
+.archetype-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px; }
+.archetype-strip span {
+  font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 999px; border: 1px dashed rgba(255,255,255,0.25); color: var(--muted);
+}
+.footnote { margin-top: 18px; font-size: .82rem; color: var(--muted); }
+
+/* =========================================================
+   QUIZ
+   ========================================================= */
+.quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; }
+.q-count { font-weight: 700; font-size: .95rem; }
+.q-count b { font-size: 1.15rem; font-weight: 800; }
+.q-pct { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.progress {
+  height: 12px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-bottom: 28px;
+}
+.progress-fill {
+  height: 100%; width: 0; border-radius: 999px; background: var(--grad-main);
+  transition: width .5s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 0 20px rgba(255,79,163,0.6);
+}
+.progress-dots { display: flex; gap: 6px; justify-content: center; margin-top: -16px; margin-bottom: 24px; }
+.progress-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.18); transition: background .3s, transform .3s; }
+.progress-dots i.done { background: var(--pink); }
+.progress-dots i.current { background: #fff; transform: scale(1.4); }
+
+.question-wrap { min-height: 120px; }
+.question-wrap.animate { animation: qIn .45s cubic-bezier(.2,.8,.2,1) both; }
+.question-wrap.animate-back { animation: qInBack .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes qIn { from{opacity:0; transform: translateX(40px)} to{opacity:1; transform:none} }
+@keyframes qInBack { from{opacity:0; transform: translateX(-40px)} to{opacity:1; transform:none} }
+
+.q-emoji { font-size: 2.4rem; margin-bottom: 8px; }
+.q-text {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.4rem, 4.5vw, 2rem); line-height: 1.15; margin-bottom: 24px;
+}
+.answers { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .answers { grid-template-columns: 1fr 1fr; } }
+.answer {
+  position: relative; text-align: left; color: #fff;
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 18px; border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.12);
+  font-size: 1rem; font-weight: 600; line-height: 1.35;
+  transition: transform .18s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  min-height: 76px;
+}
+.answer:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.09); }
+.answer .a-icon {
+  flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 1.4rem; background: rgba(255,255,255,0.08);
+  transition: transform .25s ease;
+}
+.answer .a-key {
+  position: absolute; top: 8px; right: 10px; font-size: .7rem; font-weight: 700; color: rgba(255,255,255,0.35);
+}
+.answer.selected {
+  border-color: transparent;
+  background: linear-gradient(var(--bg-2), var(--bg-2)) padding-box, var(--grad-main) border-box;
+  box-shadow: 0 10px 30px rgba(139,92,255,0.35);
+}
+.answer.selected .a-icon { transform: scale(1.12) rotate(-6deg); background: var(--grad-main); }
+.answer.selected::after {
+  content: '✓'; position: absolute; top: 8px; right: 10px;
+  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--green); color: #0d0a1f; font-size: .8rem; font-weight: 800;
+}
+.answer.selected .a-key { display: none; }
+
+.quiz-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.quiz-nav .btn { flex: 1; max-width: 220px; }
+.hint { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 14px; min-height: 1.3em; transition: color .2s; }
+.hint.warn { color: var(--yellow); font-weight: 600; }
+.shake { animation: shake .4s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+.loading { text-align: center; padding: 60px 20px; }
+.helix { display: flex; justify-content: center; gap: 8px; height: 90px; align-items: center; margin-bottom: 26px; }
+.helix i {
+  width: 12px; height: 12px; border-radius: 50%; background: var(--pink);
+  animation: helix 1.2s ease-in-out infinite;
+}
+.helix i:nth-child(even) { background: var(--cyan); }
+.helix i:nth-child(2){animation-delay:.1s}.helix i:nth-child(3){animation-delay:.2s}.helix i:nth-child(4){animation-delay:.3s}
+.helix i:nth-child(5){animation-delay:.4s}.helix i:nth-child(6){animation-delay:.5s}.helix i:nth-child(7){animation-delay:.6s}
+.helix i:nth-child(8){animation-delay:.7s}
+@keyframes helix { 0%,100%{transform:translateY(-30px) scale(.7)} 50%{transform:translateY(30px) scale(1.2)} }
+.loading h2 { font-family: var(--font-display); font-size: 1.6rem; }
+.loading p { color: var(--muted); margin-top: 6px; }
+
+/* =========================================================
+   RESULTS
+   ========================================================= */
+.result-card {
+  position: relative; overflow: hidden;
+  border-radius: 32px; padding: clamp(26px, 6vw, 44px);
+  background: linear-gradient(145deg, var(--accent) 0%, var(--accent-2) 100%);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  text-align: center;
+  isolation: isolate;
+}
+.result-card::before, .result-card::after {
+  content: ''; position: absolute; border-radius: 50%; z-index: -1;
+  background: rgba(255,255,255,0.14);
+}
+.result-card::before { width: 260px; height: 260px; top: -90px; right: -70px; }
+.result-card::after { width: 180px; height: 180px; bottom: -60px; left: -50px; background: rgba(0,0,0,0.12); }
+.rc-label {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: rgba(0,0,0,0.22); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+}
+.rc-emoji { font-size: clamp(3.6rem, 14vw, 5rem); margin: 14px 0 4px; display: block; animation: pop .7s cubic-bezier(.3,1.6,.5,1) both .2s; }
+@keyframes pop { from{transform:scale(0) rotate(-30deg); opacity:0} to{transform:none; opacity:1} }
+.rc-title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1.02; letter-spacing: -0.02em;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.2);
+}
+.rc-title .x { opacity: .7; font-size: .7em; display: block; margin: 4px 0; }
+.rc-tagline { margin-top: 10px; font-size: clamp(1rem, 3vw, 1.2rem); font-weight: 600; opacity: .95; }
+.rc-strengths { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+.rc-strengths span {
+  padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.22);
+  font-weight: 700; font-size: .88rem; backdrop-filter: blur(6px);
+}
+.rc-bars { margin-top: 24px; text-align: left; background: rgba(0,0,0,0.2); border-radius: 20px; padding: 16px 18px; }
+.rc-bars h4 { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; margin-bottom: 10px; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr 28px; gap: 10px; align-items: center; margin: 7px 0; font-size: .85rem; font-weight: 700; }
+.bar-track { height: 10px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; border-radius: 999px; background: #fff; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+.bar-row .num { text-align: right; opacity: .9; }
+.rc-footer { margin-top: 18px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; opacity: .8; text-transform: uppercase; }
+
+.result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 8px; }
+.result-actions .btn { width: 100%; padding: 14px 16px; font-size: .95rem; }
+.result-actions .btn-retake { grid-column: 1 / -1; }
+@media (min-width: 640px) {
+  .result-actions { grid-template-columns: repeat(4, 1fr); }
+  .result-actions .btn-retake { grid-column: auto; }
+}
+
+.details { margin-top: 18px; display: grid; gap: 14px; }
+.detail-head {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; margin: 18px 4px 0;
+  display: flex; align-items: center; gap: 10px;
+}
+.detail-head .dot { width: 14px; height: 14px; border-radius: 50%; }
+.info {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 22px; padding: 22px 22px;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  opacity: 0; transform: translateY(16px);
+  animation: infoIn .6s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes infoIn { to { opacity: 1; transform: none; } }
+.info h3 {
+  font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 800;
+  color: var(--yellow); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.info p { color: rgba(255,255,255,0.88); }
+.strength-list { list-style: none; display: grid; gap: 10px; }
+.strength-list li { display: flex; gap: 12px; align-items: flex-start; }
+.strength-list .n {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; background: var(--grad-main);
+}
+.strength-list b { display: block; }
+.strength-list small { color: var(--muted); font-size: .9rem; }
+.career-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.career-tags span {
+  padding: 9px 14px; border-radius: 12px; font-weight: 600; font-size: .9rem;
+  background: rgba(255,255,255,0.08); border: 1px solid var(--card-border);
+}
+.first-step { border: 2px solid transparent; background: linear-gradient(var(--bg-2), var(--bg-2)) padding-box, var(--grad-main) border-box; }
+.grid-2 { display: grid; gap: 14px; }
+@media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 50;
+  transform: translate(-50%, 120px); opacity: 0;
+  background: #fff; color: #0d0a1f; padding: 14px 22px; border-radius: 999px;
+  font-weight: 700; box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s;
+  max-width: calc(100% - 32px); text-align: center;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---------- Confetti ---------- */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.confetti i {
+  position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px;
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .8; } }
+
+.img-preview {
+  position: fixed; inset: 0; z-index: 60; background: rgba(5,3,15,0.88);
+  display: grid; place-items: center; padding: 20px;
+}
+.img-preview-inner { text-align: center; max-width: 420px; width: 100%; }
+.img-preview img { width: 100%; border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.img-preview p { margin: 14px 0; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+@media (max-width: 420px) {
+  .bar-row { grid-template-columns: 92px 1fr 22px; font-size: .78rem; }
+  .answer { padding: 14px; min-height: 68px; font-size: .95rem; }
+  .answer .a-icon { width: 40px; height: 40px; font-size: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="app">
+
+  <!-- ===================== WELCOME ===================== -->
+  <section class="screen active" id="screen-welcome" aria-labelledby="welcome-title">
+    <div class="panel welcome">
+      <span class="chip">✨ Creative Industry Career Exploration</span>
+      <div class="dna-icon" aria-hidden="true"><span>🎨</span><span>🎬</span><span>⚡</span><span>🤝</span><span>🚀</span></div>
+      <h1 class="title" id="welcome-title">What's Your <span class="grad">Creative DNA?</span></h1>
+      <p class="subtitle">Discover your creative personality and unlock your potential.</p>
+      <div class="meta-row">
+        <span class="meta-pill">⏱️ Takes about 3 minutes</span>
+        <span class="meta-pill">❓ 7 quick questions</span>
+        <span class="meta-pill">🧬 5 creative personalities</span>
+      </div>
+      <button class="btn btn-primary btn-lg" id="btn-start">Discover My Creative DNA <span aria-hidden="true">→</span></button>
+      <p class="footnote">There are no right or wrong answers — pick what feels most like <em>you</em>.</p>
+      <div class="archetype-strip" aria-label="The five archetypes">
+        <span>The Creator</span><span>The Storyteller</span><span>The Innovator</span><span>The Connector</span><span>The Strategist</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUIZ ===================== -->
+  <section class="screen" id="screen-quiz" aria-live="polite">
+    <div class="panel">
+      <div class="quiz-top">
+        <div class="q-count" id="q-count">Question <b>1</b> of 7</div>
+        <div class="q-pct" id="q-pct">0% complete</div>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1" id="progressbar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-dots" id="progress-dots" aria-hidden="true"></div>
+
+      <div class="question-wrap" id="question-wrap">
+        <div class="q-emoji" id="q-emoji" aria-hidden="true"></div>
+        <h2 class="q-text" id="q-text"></h2>
+        <div class="answers" id="answers" role="radiogroup" aria-labelledby="q-text"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" id="btn-back">← Back</button>
+        <button class="btn btn-primary is-disabled" id="btn-next" aria-disabled="true">Next →</button>
+      </div>
+      <p class="hint" id="hint">Choose one answer to continue · Tip: press 1–4 on your keyboard</p>
+    </div>
+  </section>
+
+  <!-- ===================== LOADING ===================== -->
+  <section class="screen" id="screen-loading">
+    <div class="panel loading">
+      <div class="helix" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>Decoding your Creative DNA…</h2>
+      <p id="loading-text">Mixing your answers with a splash of colour</p>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS ===================== -->
+  <section class="screen" id="screen-result">
+    <div class="result-card" id="result-card">
+      <span class="rc-label" id="rc-label">My Creative DNA</span>
+      <span class="rc-emoji" id="rc-emoji" aria-hidden="true"></span>
+      <h2 class="rc-title" id="rc-title"></h2>
+      <p class="rc-tagline" id="rc-tagline"></p>
+      <div class="rc-strengths" id="rc-strengths"></div>
+      <div class="rc-bars">
+        <h4>My DNA mix</h4>
+        <div id="rc-bars"></div>
+      </div>
+      <div class="rc-footer">What's Your Creative DNA? 🧬</div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" id="btn-share">📤 Share</button>
+      <button class="btn btn-ghost" id="btn-copy">📋 Copy</button>
+      <button class="btn btn-ghost" id="btn-download">🖼️ Save image</button>
+      <button class="btn btn-ghost btn-retake" id="btn-retake">🔄 Retake quiz</button>
+    </div>
+
+    <div class="details" id="details"></div>
+
+    <div style="text-align:center; margin-top: 28px;">
+      <button class="btn btn-primary" id="btn-retake-2">🔄 Retake the quiz</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+/* =========================================================
+   1. ARCHETYPES — edit personality content here
+   ========================================================= */
+const ARCHETYPES = {
+  creator: {
+    key: 'creator',
+    name: 'The Creator',
+    short: 'Creator',
+    emoji: '🎨',
+    colors: ['#ff4fa3', '#ff9a3c'],
+    tagline: 'You think with your hands and dream in colour.',
+    description: 'You come alive when you are making something. Whether it is a sketch, a beat, an outfit or a handmade piece, you learn best by experimenting, trying things out and seeing what happens. You notice textures, colours and sounds that other people miss, and you would rather show an idea than explain it.',
+    strengths: [
+      { title: 'Visual & sensory imagination', text: 'You can picture how something should look, sound or feel before it exists.' },
+      { title: 'Fearless experimentation', text: 'You are happy to mix materials, styles and tools to see what new thing comes out.' },
+      { title: 'Turning ideas into real work', text: 'You do not just talk about ideas — you build, draw, record and make them.' }
+    ],
+    motivation: 'The moment something that only lived in your head becomes real. You are driven by self-expression, the freedom to experiment, and the pride of holding (or hearing) something you made with your own hands.',
+    careers: ['Graphic Designer', 'Illustrator', 'Music Producer', 'Fashion Designer', 'Photographer', '2D/3D Animator', 'Product & Craft Designer', 'Set & Props Designer'],
+    firstStep: 'Start a 30-day creative challenge: make one small piece every day — a sketch, a 15-second beat, a photo or an outfit flat-lay. Post it on a dedicated portfolio account. In a month you will have a body of work to show, and you will discover which medium you love most.',
+    blend: 'love making things and experimenting with how they look, sound and feel'
+  },
+  storyteller: {
+    key: 'storyteller',
+    name: 'The Storyteller',
+    short: 'Storyteller',
+    emoji: '🎬',
+    colors: ['#8b5cff', '#ff4fa3'],
+    tagline: 'You turn moments into meaning.',
+    description: 'You see stories everywhere — in your friends, your neighbourhood, a song lyric or a passing conversation. You love finding the right words, shots or sounds to make people feel something. Whether through writing, video, podcasts or social content, you know how to capture attention and hold it.',
+    strengths: [
+      { title: 'Clear, compelling communication', text: 'You can explain an idea so that people get it — and remember it.' },
+      { title: 'Empathy for your audience', text: 'You sense what people care about and speak to it.' },
+      { title: 'Building a narrative', text: 'You know how to structure a beginning, middle and end that keeps people hooked.' }
+    ],
+    motivation: 'Making people laugh, cry, think or act. You are driven by being heard, sharing perspectives that matter, and the buzz of seeing your story connect with an audience.',
+    careers: ['Content Creator', 'Filmmaker / Videographer', 'Copywriter', 'Scriptwriter', 'Journalist', 'Podcast Producer', 'Social Media Manager', 'Video Editor'],
+    firstStep: 'Make a 60-second video or a 300-word story about something real in your community — a hawker uncle, a local band, a friend with an unusual hobby. Share it, ask three people what stuck with them, and make a second one using that feedback.',
+    blend: 'love expressing ideas and telling stories that make people feel something'
+  },
+  innovator: {
+    key: 'innovator',
+    name: 'The Innovator',
+    short: 'Innovator',
+    emoji: '⚡',
+    colors: ['#00c2ff', '#3dffa8'],
+    tagline: 'You see the future and build towards it.',
+    description: 'You are curious about how things work and how they could work better. Technology is your creative playground — apps, games, digital art, AI tools and interactive experiences. You enjoy solving puzzles, testing ideas quickly and finding clever new ways to bring creativity to life.',
+    strengths: [
+      { title: 'Creative problem-solving', text: 'You find smart, unexpected solutions when others get stuck.' },
+      { title: 'Tech curiosity', text: 'You pick up new tools and software fast — and actually enjoy it.' },
+      { title: 'Rapid experimentation', text: 'You prototype, test, fail fast and improve without losing momentum.' }
+    ],
+    motivation: 'Figuring things out and making something nobody has seen before. You are driven by curiosity, the thrill of a breakthrough, and building experiences that people actually use and enjoy.',
+    careers: ['UX/UI Designer', 'Game Designer / Developer', 'Creative Technologist', 'AR/VR Experience Designer', 'Motion Graphics Designer', 'Web Designer & Developer', 'AI Creative Specialist', 'Sound & Interactive Designer'],
+    firstStep: 'Pick one free tool this week — Figma to redesign a screen from an app you use daily, or a beginner game engine to build a one-level game. Finish one tiny prototype, then show it to a friend and watch how they use it.',
+    blend: 'love technology, experimentation and solving creative problems in new ways'
+  },
+  connector: {
+    key: 'connector',
+    name: 'The Connector',
+    short: 'Connector',
+    emoji: '🤝',
+    colors: ['#ff9a3c', '#ffd23f'],
+    tagline: 'You make creativity a team sport.',
+    description: 'You are the glue that brings creative people together. You light up in a crowd, love collaborating and know that the best ideas happen when the right people meet. Gigs, markets, festivals, communities — you thrive in spaces where energy, people and creativity collide.',
+    strengths: [
+      { title: 'Building relationships', text: 'People trust you, and you remember who is good at what.' },
+      { title: 'Bringing people together', text: 'You can turn a group of strangers into a team or a community.' },
+      { title: 'Creating experiences', text: 'You know how to set the vibe so people leave inspired.' }
+    ],
+    motivation: 'Shared moments and a sense of belonging. You are driven by seeing people collaborate, discover each other and create something bigger together than they could alone.',
+    careers: ['Event & Festival Producer', 'Community Manager', 'Artist / Talent Manager', 'Music Booking Agent', 'Arts Programme Coordinator', 'Creative Partnerships Executive', 'Public Relations Specialist', 'Experiential Marketing Planner'],
+    firstStep: 'Volunteer for one local gig, art market, festival or creative workshop in the next month. Introduce yourself to the organisers, ask how they made it happen, and offer to help with the next one. Then try hosting a small meetup of your own.',
+    blend: 'love collaboration, community and bringing people together'
+  },
+  strategist: {
+    key: 'strategist',
+    name: 'The Strategist',
+    short: 'Strategist',
+    emoji: '🚀',
+    colors: ['#5b5bff', '#b44dff'],
+    tagline: 'You turn ideas into opportunities.',
+    description: 'You see the bigger picture. When others have an idea, you are already thinking about who it is for, how to launch it and how it can grow. You love brands, business and planning — and you know creativity can be a real, sustainable career when it is backed by a smart strategy.',
+    strengths: [
+      { title: 'Big-picture planning', text: 'You map out the steps from idea to launch — and keep everyone on track.' },
+      { title: 'Business & brand thinking', text: 'You understand what makes people choose one brand over another.' },
+      { title: 'Spotting opportunities', text: 'You notice gaps in the market and ideas worth backing.' }
+    ],
+    motivation: 'Watching an idea grow into something real and sustainable. You are driven by impact, independence and building things that create opportunities for you and the people around you.',
+    careers: ['Brand Strategist', 'Creative Entrepreneur', 'Marketing Manager', 'Creative Producer', 'Music Business Manager', 'Creative Agency Founder', 'Digital Marketing Strategist', 'Arts & Culture Manager'],
+    firstStep: 'Take one creative idea — merch for a friend\'s band, a design service, a small online shop — and write a one-page plan: who it is for, what it costs, how much you would charge and how you would reach your first 10 customers. Then try to make your first 3 sales.',
+    blend: 'love planning, branding and turning creative ideas into real opportunities'
+  }
+};
+
+const ORDER = ['creator', 'storyteller', 'innovator', 'connector', 'strategist'];
+
+/* Preferred complementary pairings — used when 3+ archetypes tie */
+const COMPLEMENTARY_PAIRS = [
+  ['creator', 'strategist'],
+  ['storyteller', 'innovator'],
+  ['innovator', 'connector'],
+  ['connector', 'creator'],
+  ['strategist', 'storyteller'],
+  ['creator', 'innovator'],
+  ['storyteller', 'connector'],
+  ['strategist', 'innovator'],
+  ['creator', 'storyteller'],
+  ['connector', 'strategist']
+];
+
+/* What two archetypes become together */
+const DUO_LINES = {
+  'creator+storyteller': 'Together that makes you a creative who can both make the work and make people care about it — a natural fit for film, music videos and visual storytelling.',
+  'creator+innovator': 'Together that makes you a maker of the future — someone who blends art with technology, from digital art to interactive design.',
+  'creator+connector': 'Together that makes you a creative who brings art to people — perfect for workshops, collectives, live art and creative communities.',
+  'creator+strategist': 'Together that makes you a creative entrepreneur in the making — someone who can create the product and build the brand around it.',
+  'storyteller+innovator': 'Together that makes you a digital storyteller — someone who uses new tech and platforms to tell stories in fresh ways.',
+  'storyteller+connector': 'Together that makes you a voice for your community — someone who finds people\'s stories and brings audiences together around them.',
+  'storyteller+strategist': 'Together that makes you a brand storyteller — someone who knows what to say, who to say it to and how to make it land.',
+  'innovator+connector': 'Together that makes you a builder of creative platforms — someone who uses technology to help people meet, share and collaborate.',
+  'innovator+strategist': 'Together that makes you a creative-tech founder type — someone who can invent the solution and figure out how to take it to market.',
+  'connector+strategist': 'Together that makes you a creative producer — someone who can rally the right people and steer the project to success.'
+};
+
+/* =========================================================
+   2. QUESTIONS — each answer gives 1 point to its archetype
+   ========================================================= */
+const QUESTIONS = [
+  {
+    emoji: '🌤️',
+    text: 'It\'s a free Saturday with zero plans. What are you most likely doing?',
+    answers: [
+      { icon: '✏️', text: 'Sketching, jamming, sewing or making something just for fun', type: 'creator' },
+      { icon: '📱', text: 'Filming, journaling or editing a video about my week', type: 'storyteller' },
+      { icon: '🎮', text: 'Exploring a new app, game, gadget or AI tool', type: 'innovator' },
+      { icon: '🎪', text: 'Heading to a gig, pop-up market or hangout with friends', type: 'connector' }
+    ]
+  },
+  {
+    emoji: '👥',
+    text: 'Your class gets a big group project. Which role do you grab first?',
+    answers: [
+      { icon: '🖌️', text: 'Designing how it looks — the visuals, the layout, the vibe', type: 'creator' },
+      { icon: '🎤', text: 'Writing the script and presenting it to the class', type: 'storyteller' },
+      { icon: '💻', text: 'Handling the digital side — slides, video, website or tech', type: 'innovator' },
+      { icon: '📋', text: 'Making the plan and keeping everyone on deadline', type: 'strategist' }
+    ]
+  },
+  {
+    emoji: '📲',
+    text: 'Which video would make you stop scrolling?',
+    answers: [
+      { icon: '🖼️', text: 'A time-lapse of an artist painting a giant mural', type: 'creator' },
+      { icon: '🎞️', text: 'A short film that left everyone in the comments emotional', type: 'storyteller' },
+      { icon: '🎟️', text: 'Behind-the-scenes of the crew running a huge music festival', type: 'connector' },
+      { icon: '📈', text: 'A young founder sharing how their small brand made its first RM10k', type: 'strategist' }
+    ]
+  },
+  {
+    emoji: '🦸',
+    text: 'Pick a superpower for your creative life.',
+    answers: [
+      { icon: '🎸', text: 'Instantly master any instrument, camera or art tool', type: 'creator' },
+      { icon: '🌐', text: 'Build any digital world or app you can imagine', type: 'innovator' },
+      { icon: '🔗', text: 'Always know exactly who to connect with for any idea', type: 'connector' },
+      { icon: '🔮', text: 'See which ideas will succeed before you launch them', type: 'strategist' }
+    ]
+  },
+  {
+    emoji: '💬',
+    text: 'Your friends would most likely describe you as…',
+    answers: [
+      { icon: '📖', text: 'The one with the best stories and captions', type: 'storyteller' },
+      { icon: '🛠️', text: 'The one who figures out how anything works', type: 'innovator' },
+      { icon: '🌟', text: 'The one who knows everyone and gets the group together', type: 'connector' },
+      { icon: '🧭', text: 'The one who always has a plan (and a backup plan)', type: 'strategist' }
+    ]
+  },
+  {
+    emoji: '💸',
+    text: 'Someone hands you RM500 to start a creative idea. You…',
+    answers: [
+      { icon: '🧵', text: 'Buy materials or gear and start making straight away', type: 'creator' },
+      { icon: '🎙️', text: 'Get a mic and camera and launch a channel or podcast', type: 'storyteller' },
+      { icon: '🧪', text: 'Learn a new software and build a quick prototype', type: 'innovator' },
+      { icon: '🛍️', text: 'Design some merch, price it smartly and sell it for profit', type: 'strategist' }
+    ]
+  },
+  {
+    emoji: '🏆',
+    text: 'Fast-forward 10 years. Which moment would make you proudest?',
+    answers: [
+      { icon: '🖼️', text: 'Seeing my work in an exhibition, on a runway or on the radio', type: 'creator' },
+      { icon: '🚀', text: 'Launching something thousands of people use every day', type: 'innovator' },
+      { icon: '🎉', text: 'A packed room having the best night of their lives because of an event I made', type: 'connector' },
+      { icon: '🏢', text: 'Running a creative business that pays my bills — and other people\'s too', type: 'strategist' }
+    ]
+  }
+];
+
+/* =========================================================
+   3. STATE — stored temporarily in browser memory only
+   ========================================================= */
+const state = {
+  current: 0,
+  answers: new Array(QUESTIONS.length).fill(null), // archetype key chosen per question
+  order: [],          // shuffled answer order per question
+  result: null
+};
+
+/* =========================================================
+   4. HELPERS
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* =========================================================
+   5. QUIZ FLOW
+   ========================================================= */
+function startQuiz() {
+  state.current = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.order = QUESTIONS.map(q => shuffle(q.answers.map((_, i) => i)));
+  state.result = null;
+  buildDots();
+  showScreen('screen-quiz');
+  renderQuestion('forward');
+}
+
+function buildDots() {
+  $('progress-dots').innerHTML = QUESTIONS.map(() => '<i></i>').join('');
+}
+
+function renderQuestion(direction) {
+  const q = QUESTIONS[state.current];
+  const total = QUESTIONS.length;
+  const n = state.current + 1;
+
+  $('q-count').innerHTML = `Question <b>${n}</b> of ${total}`;
+  updateProgress();
+  $('progressbar').setAttribute('aria-valuenow', n);
+  $('progressbar').setAttribute('aria-label', `Question ${n} of ${total}`);
+
+  [...$('progress-dots').children].forEach((dot, i) => {
+    dot.className = i === state.current ? 'current' : (state.answers[i] !== null ? 'done' : '');
+  });
+
+  $('q-emoji').textContent = q.emoji;
+  $('q-text').textContent = q.text;
+
+  const answersEl = $('answers');
+  answersEl.innerHTML = '';
+  state.order[state.current].forEach((ansIdx, pos) => {
+    const a = q.answers[ansIdx];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'answer';
+    btn.setAttribute('role', 'radio');
+    btn.dataset.idx = ansIdx;
+    const selected = state.answers[state.current] !== null && state.answers[state.current].idx === ansIdx;
+    btn.setAttribute('aria-checked', selected ? 'true' : 'false');
+    if (selected) btn.classList.add('selected');
+    btn.innerHTML = `<span class="a-icon" aria-hidden="true">${a.icon}</span><span>${escapeHTML(a.text)}</span><span class="a-key" aria-hidden="true">${pos + 1}</span>`;
+    btn.addEventListener('click', () => selectAnswer(ansIdx));
+    answersEl.appendChild(btn);
+  });
+
+  $('btn-back').disabled = false;
+  $('btn-back').textContent = state.current === 0 ? '← Home' : '← Back';
+  $('btn-next').innerHTML = state.current === total - 1 ? 'See my DNA 🧬' : 'Next →';
+  updateNextState();
+
+  const hint = $('hint');
+  hint.classList.remove('warn');
+  hint.textContent = 'Choose one answer to continue · Tip: press 1–4 on your keyboard';
+
+  const wrap = $('question-wrap');
+  wrap.classList.remove('animate', 'animate-back');
+  void wrap.offsetWidth; // restart animation
+  wrap.classList.add(direction === 'back' ? 'animate-back' : 'animate');
+}
+
+function selectAnswer(ansIdx) {
+  const q = QUESTIONS[state.current];
+  state.answers[state.current] = { idx: ansIdx, type: q.answers[ansIdx].type };
+  document.querySelectorAll('#answers .answer').forEach(b => {
+    const on = Number(b.dataset.idx) === ansIdx;
+    b.classList.toggle('selected', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  updateProgress();
+  $('progress-dots').children[state.current].className = 'current';
+  $('hint').classList.remove('warn');
+  $('hint').textContent = state.current === QUESTIONS.length - 1 ? 'Nice! Ready to reveal your Creative DNA?' : 'Great choice! Hit Next when you\'re ready.';
+  updateNextState();
+}
+
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const answered = state.answers.filter(a => a !== null).length;
+  const pct = Math.round((answered / total) * 100);
+  $('q-pct').textContent = `${pct}% complete`;
+  $('progress-fill').style.width = `${pct}%`;
+}
+
+function updateNextState() {
+  const locked = state.answers[state.current] === null;
+  $('btn-next').classList.toggle('is-disabled', locked);
+  $('btn-next').setAttribute('aria-disabled', locked ? 'true' : 'false');
+}
+
+function nextQuestion() {
+  if (state.answers[state.current] === null) {
+    const hint = $('hint');
+    hint.textContent = '👆 Pick an answer first to continue';
+    hint.classList.add('warn');
+    const ans = $('answers');
+    ans.classList.remove('shake'); void ans.offsetWidth; ans.classList.add('shake');
+    return;
+  }
+  if (state.current < QUESTIONS.length - 1) {
+    state.current++;
+    renderQuestion('forward');
+  } else {
+    finishQuiz();
+  }
+}
+
+function prevQuestion() {
+  if (state.current === 0) {
+    showScreen('screen-welcome');
+    return;
+  }
+  state.current--;
+  renderQuestion('back');
+}
+
+/* =========================================================
+   6. SCORING
+   ========================================================= */
+function calculateResult() {
+  const scores = {};
+  ORDER.forEach(k => scores[k] = 0);
+  state.answers.forEach(a => { if (a) scores[a.type] += 1; });
+
+  const max = Math.max(...Object.values(scores));
+  const tied = ORDER.filter(k => scores[k] === max);
+
+  let top;
+  if (tied.length === 1) {
+    top = [tied[0]];
+  } else if (tied.length === 2) {
+    top = tied;
+  } else {
+    // 3+ way tie: choose the most complementary pair among the tied archetypes
+    const pair = COMPLEMENTARY_PAIRS.find(([a, b]) => tied.includes(a) && tied.includes(b));
+    top = pair ? pair.slice() : tied.slice(0, 2);
+  }
+  return { scores, top, isDuo: top.length === 2 };
+}
+
+function duoKey(a, b) {
+  const sorted = [a, b].sort((x, y) => ORDER.indexOf(x) - ORDER.indexOf(y));
+  return sorted.join('+');
+}
+
+function finishQuiz() {
+  state.result = calculateResult();
+  showScreen('screen-loading');
+  const lines = ['Mixing your answers with a splash of colour', 'Matching your vibe to creative careers', 'Almost there — printing your result card'];
+  let i = 0;
+  $('loading-text').textContent = lines[0];
+  const iv = setInterval(() => { i++; if (i < lines.length) $('loading-text').textContent = lines[i]; }, 650);
+  setTimeout(() => {
+    clearInterval(iv);
+    renderResult();
+    showScreen('screen-result');
+    launchConfetti();
+  }, 2000);
+}
+
+/* =========================================================
+   7. RESULTS RENDERING
+   ========================================================= */
+function renderResult() {
+  const { scores, top, isDuo } = state.result;
+  const A = ARCHETYPES[top[0]];
+  const B = isDuo ? ARCHETYPES[top[1]] : null;
+
+  // Card colours
+  const card = $('result-card');
+  card.style.setProperty('--accent', A.colors[0]);
+  card.style.setProperty('--accent-2', isDuo ? B.colors[0] : A.colors[1]);
+
+  $('rc-label').textContent = isDuo ? 'My Creative DNA · Rare Blend' : 'My Creative DNA';
+  $('rc-emoji').textContent = isDuo ? `${A.emoji}${B.emoji}` : A.emoji;
+  $('rc-title').innerHTML = isDuo
+    ? `${escapeHTML(A.name)}<span class="x">×</span>${escapeHTML(B.name)}`
+    : escapeHTML(A.name);
+  $('rc-tagline').textContent = isDuo
+    ? `${A.tagline.replace(/\.$/, '')} — and ${B.tagline.charAt(0).toLowerCase() + B.tagline.slice(1)}`
+    : A.tagline;
+
+  const cardStrengths = getTopStrengths();
+  $('rc-strengths').innerHTML = cardStrengths.map(s => `<span>${escapeHTML(s.title)}</span>`).join('');
+
+  const total = QUESTIONS.length;
+  const sortedKeys = ORDER.slice().sort((a, b) => scores[b] - scores[a]);
+  $('rc-bars').innerHTML = sortedKeys.map(k => `
+    <div class="bar-row">
+      <span>${ARCHETYPES[k].emoji} ${ARCHETYPES[k].short}</span>
+      <div class="bar-track"><div class="bar-fill" data-w="${(scores[k] / total) * 100}"></div></div>
+      <span class="num">${scores[k]}</span>
+    </div>`).join('');
+  requestAnimationFrame(() => setTimeout(() => {
+    document.querySelectorAll('#rc-bars .bar-fill').forEach(el => el.style.width = el.dataset.w + '%');
+  }, 300));
+
+  // Detail sections
+  const details = $('details');
+  let html = '';
+  if (isDuo) {
+    const line = DUO_LINES[duoKey(A.key, B.key)];
+    html += infoBlock('🧬 Your blend', `<p>You scored equally high on two creative personalities. Like ${A.name}, you ${A.blend}. Like ${B.name}, you ${B.blend}. ${line}</p>`, 0);
+    html += archetypeDetail(A, 1, true);
+    html += archetypeDetail(B, 6, true);
+  } else {
+    html += archetypeDetail(A, 0, false);
+  }
+  details.innerHTML = html;
+  prepareCardImage(); // pre-render the shareable image for this result
+}
+
+function getTopStrengths() {
+  const { top, isDuo } = state.result;
+  const A = ARCHETYPES[top[0]];
+  if (!isDuo) return A.strengths;
+  const B = ARCHETYPES[top[1]];
+  return [A.strengths[0], B.strengths[0], A.strengths[1]];
+}
+
+function infoBlock(title, body, delayIndex, extraClass = '') {
+  return `<div class="info ${extraClass}" style="animation-delay:${0.15 + delayIndex * 0.1}s"><h3>${title}</h3>${body}</div>`;
+}
+
+function archetypeDetail(a, d, withHeader) {
+  let html = '';
+  if (withHeader) {
+    html += `<div class="detail-head"><span class="dot" style="background:linear-gradient(135deg,${a.colors[0]},${a.colors[1]})"></span>${a.emoji} ${escapeHTML(a.name)}</div>`;
+  }
+  html += infoBlock('✨ Your personality', `<p>${escapeHTML(a.description)}</p>`, d);
+  html += infoBlock('💪 Top 3 creative strengths',
+    `<ol class="strength-list">${a.strengths.map((s, i) => `<li><span class="n">${i + 1}</span><div><b>${escapeHTML(s.title)}</b><small>${escapeHTML(s.text)}</small></div></li>`).join('')}</ol>`, d + 1);
+  html += `<div class="grid-2">`;
+  html += infoBlock('🔥 What motivates you', `<p>${escapeHTML(a.motivation)}</p>`, d + 2);
+  html += infoBlock('🧭 Career pathways to explore', `<div class="career-tags">${a.careers.map(c => `<span>${escapeHTML(c)}</span>`).join('')}</div>`, d + 3);
+  html += `</div>`;
+  html += infoBlock('👣 Your first step', `<p>${escapeHTML(a.firstStep)}</p>`, d + 4, 'first-step');
+  return html;
+}
+
+/* =========================================================
+   8. CONFETTI
+   ========================================================= */
+let confettiTimer;
+function launchConfetti() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = $('confetti');
+  box.innerHTML = '';
+  const colors = ['#ff4fa3', '#8b5cff', '#3de0ff', '#ffd23f', '#3dffa8', '#ff9a3c'];
+  for (let i = 0; i < 80; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+    p.style.animationDelay = (Math.random() * 0.6) + 's';
+    p.style.transform = `rotate(${Math.random() * 360}deg)`;
+    if (Math.random() > .5) p.style.borderRadius = '50%';
+    box.appendChild(p);
+  }
+  clearTimeout(confettiTimer);
+  confettiTimer = setTimeout(() => box.innerHTML = '', 5200);
+}
+
+/* =========================================================
+   9. SHARING — share, copy, download image
+   ========================================================= */
+function resultTitle() {
+  const { top, isDuo } = state.result;
+  return isDuo ? `${ARCHETYPES[top[0]].name} × ${ARCHETYPES[top[1]].name}` : ARCHETYPES[top[0]].name;
+}
+
+function buildShareText() {
+  const { top, isDuo } = state.result;
+  const A = ARCHETYPES[top[0]];
+  const emojis = isDuo ? A.emoji + ARCHETYPES[top[1]].emoji : A.emoji;
+  const strengths = getTopStrengths().map(s => s.title).join(', ');
+  const careers = isDuo
+    ? A.careers.slice(0, 3).concat(ARCHETYPES[top[1]].careers.slice(0, 2))
+    : A.careers.slice(0, 5);
+  return `${emojis} My Creative DNA is ${resultTitle()}!\n` +
+    `"${isDuo ? 'A rare creative blend' : A.tagline}"\n\n` +
+    `💪 Top strengths: ${strengths}\n` +
+    `🧭 Careers to explore: ${careers.join(', ')}\n\n` +
+    `🧬 What's YOUR Creative DNA? Take the quiz and find out!`;
+}
+
+let cardBlobPromise = null;
+let cardBlob = null;
+function prepareCardImage() {
+  cardBlob = null;
+  const p = renderCardImage().then(b => { if (cardBlobPromise === p) cardBlob = b; return b; }).catch(() => null);
+  cardBlobPromise = p;
+  return p;
+}
+function getCardImage() {
+  return cardBlob ? Promise.resolve(cardBlob) : (cardBlobPromise || prepareCardImage());
+}
+
+async function shareResult() {
+  const text = buildShareText();
+  const shareUrl = location.protocol.startsWith('http') ? location.href : undefined;
+  if (navigator.share) {
+    try {
+      // Use the pre-rendered image so the share sheet opens straight from the tap
+      // (Safari blocks navigator.share if we do slow work first)
+      const blob = cardBlob;
+      const file = blob ? new File([blob], fileName(), { type: 'image/png' }) : null;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: 'My Creative DNA', text, files: [file] });
+      } else {
+        const data = { title: 'My Creative DNA', text };
+        if (shareUrl) data.url = shareUrl;
+        await navigator.share(data);
+      }
+      toast('Thanks for sharing! 🎉');
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return; // user cancelled
+      // fall through to copy
+    }
+  }
+  const ok = await copyText(text + (shareUrl ? `\n${shareUrl}` : ''));
+  toast(ok ? 'Sharing isn\'t available here — result copied instead! 📋' : 'Could not share. Try the Save image button.');
+}
+
+async function copyResult() {
+  const ok = await copyText(buildShareText());
+  toast(ok ? 'Result copied to clipboard! 📋' : 'Copy failed — please try again.');
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* fall back below */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+function fileName() {
+  return 'my-creative-dna-' + resultTitle().toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') + '.png';
+}
+
+async function downloadImage() {
+  const btn = $('btn-download');
+  btn.disabled = true;
+  try {
+    const blob = await getCardImage();
+    if (!blob) throw new Error('no blob');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const inAppBrowser = /FBAN|FBAV|Instagram|Line\/|WhatsApp|TikTok|musical_ly/i.test(navigator.userAgent);
+    if ('download' in a && !inAppBrowser) {
+      a.href = url; a.download = fileName();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      toast('Result card saved! 🖼️');
+    } else {
+      // In-app browsers often block downloads: show the image so it can be long-pressed and saved
+      showImagePreview(url);
+    }
+  } catch (e) {
+    toast('Could not save the image — try a screenshot instead.');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function showImagePreview(url) {
+  const wrap = document.createElement('div');
+  wrap.className = 'img-preview';
+  wrap.innerHTML = `<div class="img-preview-inner"><img alt="My Creative DNA result card"><p>Press and hold the image to save it 📲</p><button class="btn btn-primary" type="button">Done</button></div>`;
+  wrap.querySelector('img').src = url;
+  const close = () => { wrap.remove(); URL.revokeObjectURL(url); };
+  wrap.querySelector('button').addEventListener('click', close);
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
+  document.body.appendChild(wrap);
+}
+
+/* Draws the result card on a canvas (1080×1350, Instagram portrait size) */
+async function renderCardImage() {
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const { scores, top, isDuo } = state.result;
+  const A = ARCHETYPES[top[0]];
+  const B = isDuo ? ARCHETYPES[top[1]] : null;
+  const W = 1080, H = 1350;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const display = '"Syne", "Arial Black", sans-serif';
+  const body = '"Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
+
+  // Background
+  ctx.fillStyle = '#0d0a1f';
+  ctx.fillRect(0, 0, W, H);
+
+  // Card gradient
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, A.colors[0]);
+  g.addColorStop(1, isDuo ? B.colors[0] : A.colors[1]);
+  roundRect(ctx, 40, 40, W - 80, H - 80, 64);
+  ctx.fillStyle = g; ctx.fill();
+
+  // Decorative circles
+  ctx.save();
+  roundRect(ctx, 40, 40, W - 80, H - 80, 64); ctx.clip();
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  ctx.beginPath(); ctx.arc(W - 120, 130, 260, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,0.12)';
+  ctx.beginPath(); ctx.arc(110, H - 120, 200, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff';
+
+  // Label pill
+  const label = isDuo ? 'MY CREATIVE DNA · RARE BLEND' : 'MY CREATIVE DNA';
+  ctx.font = `800 30px ${body}`;
+  const lw = ctx.measureText(label).width + 60;
+  roundRect(ctx, W / 2 - lw / 2, 110, lw, 60, 30);
+  ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.fillText(label, W / 2, 151);
+
+  // Emoji
+  ctx.font = `${isDuo ? 130 : 150}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+  ctx.fillText(isDuo ? A.emoji + B.emoji : A.emoji, W / 2, isDuo ? 320 : 350);
+
+  // Title
+  let y;
+  if (isDuo) {
+    fitText(ctx, B.name.length > A.name.length ? B.name : A.name, W - 180, 84, display, 800);
+    ctx.fillText(A.name, W / 2, 425);
+    const f = ctx.font;
+    ctx.font = `700 50px ${display}`; ctx.globalAlpha = .75;
+    ctx.fillText('×', W / 2, 487); ctx.globalAlpha = 1;
+    ctx.font = f;
+    ctx.fillText(B.name, W / 2, 568);
+    y = 640;
+  } else {
+    fitText(ctx, A.name, W - 160, 110, display, 800);
+    ctx.fillText(A.name, W / 2, 490);
+    y = 575;
+  }
+
+  // Tagline
+  ctx.font = `600 38px ${body}`;
+  const tagline = isDuo ? 'A rare blend of two creative personalities.' : A.tagline;
+  y = wrapText(ctx, tagline, W / 2, y, W - 220, 50);
+
+  // Strength pills — flow into centred rows so they never overlap
+  y += 36;
+  ctx.font = `700 30px ${body}`;
+  const pills = getTopStrengths().map(s => ({ t: s.title, w: Math.min(ctx.measureText(s.title).width + 56, W - 200) }));
+  const maxRow = W - 200, gap = 14, pillH = 60;
+  const rows = [[]]; let rowW = 0;
+  pills.forEach(p => {
+    const need = rows[rows.length - 1].length ? rowW + gap + p.w : p.w;
+    if (need > maxRow && rows[rows.length - 1].length) { rows.push([p]); rowW = p.w; }
+    else { rows[rows.length - 1].push(p); rowW = need; }
+  });
+  rows.forEach(row => {
+    const total = row.reduce((s, p) => s + p.w, 0) + gap * (row.length - 1);
+    let x = W / 2 - total / 2;
+    row.forEach(p => {
+      roundRect(ctx, x, y, p.w, pillH, 30);
+      ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.fillText(p.t, x + p.w / 2, y + 41);
+      x += p.w + gap;
+    });
+    y += pillH + 14;
+  });
+
+  // DNA bars
+  const boxH = 330;
+  const boxTop = Math.min(y + 20, H - 80 - 70 - boxH);
+  roundRect(ctx, 110, boxTop, W - 220, boxH, 36);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
+  ctx.font = `800 24px ${body}`; ctx.globalAlpha = .85;
+  ctx.fillText('MY DNA MIX', 150, boxTop + 50); ctx.globalAlpha = 1;
+  const sortedKeys = ORDER.slice().sort((a, b) => scores[b] - scores[a]);
+  sortedKeys.forEach((k, i) => {
+    const rowY = boxTop + 100 + i * 50;
+    ctx.font = `700 28px ${body}`; ctx.textAlign = 'left'; ctx.fillStyle = '#fff';
+    ctx.fillText(ARCHETYPES[k].short, 150, rowY + 10);
+    const bx = 400, bw = 480, bh = 18;
+    roundRect(ctx, bx, rowY - 8, bw, bh, 9);
+    ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fill();
+    const fw = Math.max(scores[k] > 0 ? 18 : 0, bw * (scores[k] / QUESTIONS.length));
+    if (fw > 0) { roundRect(ctx, bx, rowY - 8, fw, bh, 9); ctx.fillStyle = '#fff'; ctx.fill(); }
+    ctx.textAlign = 'right'; ctx.fillStyle = '#fff';
+    ctx.fillText(String(scores[k]), W - 145, rowY + 10);
+  });
+
+  // Footer
+  ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.globalAlpha = .85;
+  ctx.font = `800 26px ${body}`;
+  ctx.fillText("WHAT'S YOUR CREATIVE DNA? 🧬", W / 2, H - 95);
+  ctx.globalAlpha = 1;
+
+  return new Promise(res => c.toBlob(b => res(b), 'image/png'));
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrapText(ctx, text, x, y, maxW, lineH) {
+  const words = text.split(' ');
+  let line = '';
+  for (let i = 0; i < words.length; i++) {
+    const test = line + words[i] + ' ';
+    if (ctx.measureText(test).width > maxW && i > 0) {
+      ctx.fillText(line.trim(), x, y);
+      line = words[i] + ' ';
+      y += lineH;
+    } else line = test;
+  }
+  ctx.fillText(line.trim(), x, y);
+  return y;
+}
+
+function fitText(ctx, text, maxW, size, family, weight) {
+  let s = size;
+  ctx.font = `${weight} ${s}px ${family}`;
+  while (ctx.measureText(text).width > maxW && s > 40) {
+    s -= 4; ctx.font = `${weight} ${s}px ${family}`;
+  }
+}
+
+/* =========================================================
+   10. EVENTS
+   ========================================================= */
+$('btn-start').addEventListener('click', startQuiz);
+$('btn-next').addEventListener('click', nextQuestion);
+$('btn-back').addEventListener('click', prevQuestion);
+$('btn-share').addEventListener('click', shareResult);
+$('btn-copy').addEventListener('click', copyResult);
+$('btn-download').addEventListener('click', downloadImage);
+$('btn-retake').addEventListener('click', startQuiz);
+$('btn-retake-2').addEventListener('click', startQuiz);
+
+// Keyboard shortcuts on the quiz screen
+document.addEventListener('keydown', (e) => {
+  if (!$('screen-quiz').classList.contains('active')) return;
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const onButton = e.target && e.target.tagName === 'BUTTON';
+  if (['1', '2', '3', '4'].includes(e.key)) {
+    const btns = document.querySelectorAll('#answers .answer');
+    const b = btns[Number(e.key) - 1];
+    if (b) b.click();
+  } else if (e.key === 'Enter' && !onButton) {
+    // Focused buttons (answers, Back, Next) handle Enter themselves
+    e.preventDefault(); nextQuestion();
+  } else if (e.key === 'ArrowRight') {
+    nextQuestion();
+  } else if (e.key === 'ArrowLeft') {
+    prevQuestion();
+  }
+});
+
+// Hide the Share button label tweak if native share is unavailable (Copy still works)
+if (!navigator.share) {
+  $('btn-share').title = 'Native sharing is not available on this browser — your result will be copied instead.';
+}
+</script>
+</body>
+</html>
